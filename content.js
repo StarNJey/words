@@ -23,7 +23,7 @@ const KO = [
 나무|deciduous-tree|나무는 땅속에 뿌리가 있어요.
 바나나|banana|바나나는 껍질을 벗겨 먹어요.
 토끼|rabbit-face|토끼는 귀가 길어요.
-포도|grapes|포도알이 송이송이 달렸어요.
+포도|grapes|포도가 송이송이 열렸어요.
 기차|locomotive|기차가 칙칙폭폭 달려요.
 사자|lion|사자가 어흥 하고 울어요.
 우유|glass-of-milk|우유는 하얗고 고소해요.
@@ -61,7 +61,7 @@ const KO = [
 사과|red-apple|사과를 아삭아삭 먹어요.
 딸기|strawberry|딸기는 새콤달콤해요.
 당근|carrot|당근은 땅속에서 자라요.
-감자|potato|감자도 땅속에서 자라요.
+감자|potato|감자는 땅속에서 자라요.
 귤|tangerine|귤껍질을 까면 새콤한 냄새가 나요.
 빵|bread|갓 구운 빵은 말랑말랑해요.
 만두|dumpling|만두에서 김이 모락모락 나요.
@@ -123,18 +123,18 @@ const KO = [
 돼지가|빨간~우산을|써요 = rain umbrella pig uc=red
 토끼가|선물을|열어요 = room open rabbit`),
   josa: lines(`
-곰{은/는} 북{을/를} 쳐요 = stage drum bear
-토끼{는/은} 기타{를/을} 쳐요 = stage strum rabbit
-제이{는/은} 책{을/를} 읽어요 = room read jay
-사자{는/은} 공{을/를} 차요 = park kick lion o=soccer-ball
-공룡{은/는} 나팔{을/를} 불어요 = stage trumpet dino
-제니{는/은} 풍선{을/를} 들어요 = park hold jenny o=balloon
-돼지{는/은} 우산{을/를} 써요 = rain umbrella pig
-강아지{는/은} 모자{를/을} 써요 = room wear dog o=top-hat`) },
+곰{은/는} 북{을/를} 잘 쳐요 = stage drum bear
+토끼{는/은} 기타{를/을} 잘 쳐요 = stage strum rabbit
+제이{는/은} 책{을/를} 좋아해요 = room read jay
+사자{는/은} 공{을/를} 잘 차요 = park kick lion o=soccer-ball
+공룡{은/는} 나팔{을/를} 잘 불어요 = stage trumpet dino
+제니{는/은} 풍선{을/를} 좋아해요 = park hold jenny o=balloon
+돼지{는/은} 비{를/을} 좋아해요 = rain umbrella pig
+강아지{는/은} 모자{를/을} 좋아해요 = room wear dog o=top-hat`) },
 /* ---------------- 화성 ---------------- */
 { th: '부릉부릉 탈것', sub: '받침이 섞인 낱말',
   words: W(`
-배|sailboat|배가 물 위에 둥둥 떠요.
+배|sailboat|배가 물 위에 둥둥 떠 있어요.
 산|mountain|산에 오르면 멀리까지 보여요.
 섬|desert-island|섬은 물로 둘러싸인 땅이에요.
 집|house|집에 오면 마음이 편해요.
@@ -181,7 +181,7 @@ const KO = [
 번개|high-voltage|번개가 번쩍한 다음 천둥이 쳐요.
 바람|wind-face|바람이 쌩쌩 불어요.
 토성|ringed-planet|토성에는 커다란 고리가 있어요.
-혜성|comet|혜성은 태양 가까이 오면 꼬리가 길어져요.
+혜성|comet|혜성은 태양에 가까이 가면 꼬리가 길어져요.
 무지개|rainbow|비가 그치면 무지개가 뜨기도 해요.
 외계인|alien|외계인은 상상 속 친구예요.
 우주인|astronaut|우주인은 우주복을 입고 일해요.
@@ -223,7 +223,7 @@ const KO = [
 병아리|front-facing-baby-chick|병아리가 자라면 닭이 돼요.
 달팽이|snail|달팽이는 집을 등에 지고 다녀요.
 다람쥐|chipmunk|다람쥐는 볼에 도토리를 담아요.
-얼룩말|zebra|얼룩말은 줄무늬가 모두 달라요.
+얼룩말|zebra|얼룩말마다 줄무늬가 서로 달라요.
 앵무새|parrot|앵무새는 사람 말을 흉내 내요.
 고슴도치|hedgehog|고슴도치는 몸을 동그랗게 말아요.`),
   play: { slots: [C('z=big:큰', 'z=small:작은', 'c=red:빨간', 'c=blue:파란', 'c=yellow:노란'), S('rabbit', 'bear', 'frog', 'fox', 'mouse'), C('jump:뛰어요', 'sleep:자요', 'dance:춤춰요', 'spin:빙글빙글 돌아요')], ask: ['어떤', '누가', '어떻게 해요'], sc: (m, a, v) => `garden ${v} ${a} ${m}` },
@@ -249,7 +249,7 @@ const KO = [
 { th: '우리 집', sub: '집 안 물건 낱말',
   words: W(`
 문|door|문을 똑똑 두드려요.
-컵|cup-with-straw|컵에 물을 졸졸 따라요.
+컵|cup-with-straw|컵에 빨대를 쏙 꽂아요.
 침대|bed|침대에 누우면 잠이 솔솔 와요.
 의자|chair|의자에 바르게 앉아요.
 상자|package|상자 안에 무엇이 있을까요?
@@ -271,7 +271,7 @@ const KO = [
 공이|의자~아래에|있어요 = room at e:soccer-ball o=chair p=under
 제니가|문~뒤에|숨어요 = room at jenny o=door p=behind
 제이가|칫솔로|이를|닦아요 = bath brush jay
-곰이|욕조에서|비누로|씻어요 = bath wash bear
+곰이|욕조에서|비누로|몸을~씻어요 = bath wash bear
 돼지가|화분에|물을|줘요 = room water pig
 토끼가|빗자루로|바닥을|쓸어요 = room sweep rabbit`),
   josa: lines(`
@@ -280,7 +280,7 @@ const KO = [
 의자 아래{에/가} 공{이/가} 있어요 = room at e:soccer-ball o=chair p=under
 침대 위{에/를} 책{이/가} 있어요 = room at e:blue-book o=bed p=on
 토끼가 문 뒤{에/를} 숨어요 = room at rabbit o=door p=behind
-곰이 비누{로/으로} 손을 씻어요 = bath wash bear
+곰이 비누{로/으로} 몸을 씻어요 = bath wash bear
 돼지가 화분{에/을} 물{을/를} 줘요 = room water pig
 제이가 숟가락{으로/로} 밥을 먹어요 = kitchen eat jay o=cooked-rice`) },
 /* ---------------- 해왕성 ---------------- */
@@ -328,158 +328,158 @@ const L = (steps) => steps;
 const EN = [
 { th: 'short a', sub: 'cat, hat, map', key: 'a',
   words: W(`
-cat|cat|The cat can nap.
-hat|top-hat|It is a black hat.
-bat|bat|The bat can flap.
-map|world-map|I look at a map.
-bag|backpack|My bag is big.
+cat|cat|The cat has a long tail.
+hat|top-hat|The hat is tall.
+bat|bat|The bat has big wings.
+map|world-map|It is a map of the world.
+bag|backpack|My bag is red.
 van|minibus|The van is fast.
 jam|jam|I like jam on bread.
 ant|ant|The ant is small.
-rat|rat|The rat has a snack.
-fan|folding-hand-fan|The fan is in my hand.
-pan|cooking|An egg is in the pan.
+rat|rat|The rat has a pink tail.
+fan|folding-hand-fan|The fan is red.
+pan|cooking|There is an egg in the pan.
 cap|billed-cap|I have a blue cap.
-can|canned-food|The can is on the mat.
-nap|sleeping-face|I take a nap.
+can|canned-food|It is a can of tomatoes.
+nap|sleeping-face|Shh! It is nap time.
 sad|crying-face|He is sad.
-dad|man|Dad gives me a hug.`),
+dad|man|I love my dad.`),
   ladder: { steps: [{ o: ['cat', 'rat', 'bat', 'dog'], t: '{0}' }, { o: ['a'], t: 'a {0}' }, { o: ['sad', 'black', 'big'], t: 'a {2} {0}' }, { o: ['I see'], t: 'I see a {2} {0}.' }], sc: (n, a, d) => `${n === 'bat' ? 'night' : 'meadow'} stand ${n === 'bat' ? 'e:bat' : n} ${MOD[d] || ''}` },
   play: { slots: [C('cat:The cat', 'rat:The rat', 'jay:Jay', 'bear:The bear', 'fox:The fox'), C('in:is in', 'on:is on'), C('van:the van.', 'bag:the bag.', 'hatbox:the hat.', 'box:the box.')], ask: ['누가', '안? 위?', '어디'], sc: (a, p, o) => `park at ${a} o=${o} p=${p}` },
   cards: lines(`
-A cat can nap. = night sleep cat
+The cat is napping. = night sleep cat
 The rat has a hat. = room wear rat o=top-hat
 The cat is on the van. = park at cat o=van p=on
 The ant is on the map. = room at e:ant o=map p=on
 Dad has a black cap. = park wear dad o=blackcap
 The rat is in the bag. = room at rat o=bag p=in
 I see a sad bat. = night stand e:bat m=sad
-The cat and the rat ran. = meadow run cat,rat`) },
+The cat and the rat are running. / The rat and the cat are running. = meadow run cat,rat`) },
 { th: 'short i', sub: 'pig, six, milk', key: 'i',
   words: W(`
 pig|pig|The pig is pink.
 kid|child|The kid is happy.
 six|keycap-6|I can count to six.
-pin|round-pushpin|The pin is red.
-lip|mouth|My lip is soft.
-ink|fountain-pen|The pen has ink.
-mix|bowl-with-spoon|We mix it up.
+pin|round-pushpin|The pin is pink.
+lips|mouth|The lips are red.
+ink|fountain-pen|There is ink in the pen.
+mix|bowl-with-spoon|I mix it with a spoon.
 win|trophy|We win!
 hit|baseball|I hit the ball.
-big|elephant|An elephant is big.
-milk|glass-of-milk|I drink milk.
+big|elephant|The elephant is big.
+milk|glass-of-milk|I drink milk every day.
 gift|wrapped-gift|The gift is for you.
 pink|pink-heart|The heart is pink.
 wind|wind-face|The wind is strong.
-swim|person-swimming|I can swim.
-drink|beverage-box|I drink with a straw.`),
-  ladder: { steps: [{ o: ['pig', 'kid', 'cat'], t: '{0}' }, { o: ['a'], t: 'a {0}' }, { o: ['big', 'pink', 'wet'], t: 'a {2} {0}' }, { o: ['can swim', 'can spin', 'can dig'], t: 'A {2} {0} {3}.' }], sc: (n, a, d, v) => `${v === 'can swim' ? 'pond' : 'meadow'} ${v ? { 'can swim': 'swim', 'can spin': 'spin', 'can dig': 'dig' }[v] : 'stand'} ${pup(n)} ${MOD[d] || ''}` },
-  play: { slots: [C('pig:The pig', 'jay:The kid', 'cat:The cat', 'monkey:The monkey', 'dino:Rex'), C('swim:can swim.', 'dig:can dig.', 'spin:can spin.', 'kick:can kick.', 'win:can win.', 'drink:can drink milk.')], ask: ['누가', '무엇을 할 수 있어요'], sc: (a, v) => `${v === 'swim' ? 'pond' : 'park'} ${v} ${a} ${v === 'kick' ? 'o=soccer-ball' : v === 'drink' ? 'o=glass-of-milk' : ''}` },
+swim|person-swimming|I like to swim.
+drink|beverage-box|I drink juice with a straw.`),
+  ladder: { steps: [{ o: ['pig', 'kid', 'cat'], t: '{0}' }, { o: ['the'], t: 'the {0}' }, { o: ['big', 'pink', 'wet'], t: 'the {2} {0}' }, { o: ['is swimming', 'is spinning', 'is digging'], t: 'The {2} {0} {3}.' }], sc: (n, a, d, v) => `${v === 'is swimming' ? 'pond' : 'meadow'} ${v ? { 'is swimming': 'swim', 'is spinning': 'spin', 'is digging': 'dig' }[v] : 'stand'} ${pup(n)} ${MOD[d] || ''}` },
+  play: { slots: [C('pig:The pig', 'jay:The kid', 'cat:The cat', 'monkey:The monkey', 'dino:Rex'), C('swim:is swimming.', 'dig:is digging.', 'spin:is spinning.', 'kick:is kicking the ball.', 'sit:is sitting.', 'drink:is drinking milk.')], ask: ['누가', '무엇을 하고 있어요'], sc: (a, v) => `${v === 'swim' ? 'pond' : 'park'} ${v} ${a} ${v === 'kick' ? 'o=soccer-ball' : v === 'drink' ? 'o=glass-of-milk' : ''}` },
   cards: lines(`
-The pig can swim. = pond swim pig
-Jay will win. = park win jay
-The kid can kick it. = park kick jay o=soccer-ball
+The pig is swimming. = pond swim pig
+Jay is the winner. = park win jay
+The kid is kicking the ball. = park kick jay o=soccer-ball
 The pig is big and pink. = meadow stand pig z=big
-I will drink milk. = kitchen drink jay o=glass-of-milk
-Six pigs sit. = meadow many pig n=6
-The cat is in the gift. = party at cat o=gift p=in
-The pig is in the wind. = meadow windy pig`) },
+I am drinking milk. = kitchen drink jay o=glass-of-milk
+Six pigs are sitting. = meadow many pig n=6
+The cat is in the gift box. = party at cat o=gift p=in
+The pig is standing in the wind. = meadow windy pig`) },
 { th: 'short o', sub: 'dog, box, frog', key: 'o',
   words: W(`
-dog|dog|The dog wags its tail.
+dog|dog|The dog is my friend.
 fox|fox|The fox is orange.
 box|package|What is in the box?
-log|wood|A frog is on the log.
+log|wood|The log is from a tree.
 pot|pot-of-food|The pot is hot.
-hop|rabbit|A rabbit can hop.
+hop|rabbit|Rabbits like to hop.
 hot|hot-beverage|The cocoa is hot.
 dot|red-circle|It is a red dot.
 ox|ox|The ox is strong.
-mom|woman|Mom sings to me.
+mom|woman|I love my mom.
 pop|popcorn|Pop! Pop! Popcorn!
-frog|frog|The frog jumps.
+frog|frog|The frog is green.
 rock|rock|The rock is hard.
-sock|socks|I lost one sock.
+socks|socks|I have two socks.
 doll|nesting-dolls|The doll is cute.
 cob|ear-of-corn|I like corn on the cob.`),
   ladder: { steps: [{ o: ['dog', 'fox', 'frog'], t: '{0}' }, { o: ['a'], t: 'a {0}' }, { o: ['on a log', 'on a rock', 'on a box'], t: 'a {0} {2}' }, { o: ['I see', 'I spot'], t: '{3} a {0} {2}.' }], sc: (n, a, p, i) => (p ? `forest at ${pup(n)} o=${p.slice(5)} p=on ${i ? 'f=spark' : ''}` : `forest stand ${pup(n)}`) },
-  play: { slots: [C('z=big:A big', 'c=red:A red', 'm=hot:A hot', 'm=sad:A sad'), C('dog:dog', 'fox:fox', 'frog:frog', 'bear:bear'), C('hop:hops.', 'sleep:naps.', 'run:trots.', 'sing:sings.')], ask: ['어떤', '누가', '무엇을 해요'], sc: (m, a, v) => `forest ${v} ${a} ${m}` },
+  play: { slots: [C('z=big:The big', 'c=red:The red', 'z=small:The small', 'm=sad:The sad'), C('dog:dog', 'fox:fox', 'frog:frog', 'bear:bear'), C('hop:is hopping.', 'sleep:is napping.', 'run:is jogging.', 'sing:is singing.')], ask: ['어떤', '누가', '무엇을 하고 있어요'], sc: (m, a, v) => `forest ${v} ${a} ${m}` },
   cards: lines(`
-A frog can hop. = pond hop frog
+The frog is hopping. = pond hop frog
 The dog is on the box. = park at dog o=box p=on
 The fox has a hot pot. = kitchen lift fox o=pot-of-food f=steam
-The frog is on a log. = pond at frog o=log p=on
+The frog is on the log. = pond at frog o=log p=on
 Mom has a red sock. = room lift mom o=redsock
-The dog naps on a rock. = forest at dog o=rock p=on v=sleep
-The ox got a box. = garden ox e:ox o=package
+The dog is napping on the rock. = forest at dog o=rock p=on v=sleep
+The ox has a box. = garden ox e:ox o=package
 The doll is in the box. = room at e:nesting-dolls o=box p=in`) },
 { th: 'short u', sub: 'sun, bus, duck', key: 'u',
   words: W(`
 bug|lady-beetle|The bug is red.
 sun|sun|The sun is hot.
-cup|teacup-without-handle|The cup is hot.
-bus|bus|We ride the bus.
-tub|bathtub|I am in the tub.
+cup|teacup-without-handle|There is hot tea in the cup.
+bus|bus|We ride the bus to school.
+tub|bathtub|The tub is full of bubbles.
 nut|chestnut|The nut is brown.
 hug|hugging-face|Give me a hug!
-run|person-running|I run fast.
+run|person-running|I like to run.
 hut|hut|The hut is small.
 cub|bear|A cub is a baby bear.
-cut|scissors|I cut the paper.
+cut|scissors|I cut paper with scissors.
 pup|dog-face|A pup is a baby dog.
 duck|duck|The duck says quack.
 drum|drum|I play the drum.
 truck|delivery-truck|The truck is big.
 plug|electric-plug|Do not touch the plug.`),
-  ladder: { steps: [{ o: ['pup', 'cub', 'frog'], t: '{0}' }, { o: ['the'], t: 'the {0}' }, { o: ['can run', 'can jump', 'can hug'], t: 'the {0} {2}' }, { o: ['in the sun', 'in the mud'], t: 'The {0} {2} {3}.' }], sc: (n, a, v, p) => `${p === 'in the mud' ? 'mud' : 'sunny'} ${v ? { 'can run': 'run', 'can jump': 'jump', 'can hug': 'hug' }[v] : 'stand'} ${pup(n)} ${v === 'can hug' ? 'o=teddy-bear' : ''}` },
-  play: { slots: [C('dog:The pup', 'bear:The cub', 'rabbit:The bunny', 'jay:Jay'), C('sit:sits', 'jump:jumps', 'sleep:naps'), C('sunny:in the sun.', 'mud:in the mud.', 'truck:on the truck.', 'tub:in the tub.')], ask: ['누가', '무엇을 해요', '어디에서'], sc: (a, v, p) => (p === 'truck' ? `city at ${a} o=truck p=on v=${v}` : p === 'tub' ? `bath at ${a} o=tub p=in v=${v}` : `${p} ${v} ${a}`) },
+  ladder: { steps: [{ o: ['pup', 'cub', 'frog'], t: '{0}' }, { o: ['the'], t: 'the {0}' }, { o: ['is running', 'is jumping', 'is drumming'], t: 'the {0} {2}' }, { o: ['in the sun', 'in the mud'], t: 'The {0} {2} {3}.' }], sc: (n, a, v, p) => `${p === 'in the mud' ? 'mud' : 'sunny'} ${v ? { 'is running': 'run', 'is jumping': 'jump', 'is drumming': 'drum' }[v] : 'stand'} ${pup(n)}` },
+  play: { slots: [C('dog:The pup', 'bear:The cub', 'rabbit:The bunny', 'jay:Jay'), C('sit:is sitting', 'jump:is jumping', 'sleep:is napping'), C('sunny:in the sun.', 'mud:in the mud.', 'truck:on the truck.', 'tub:in the tub.')], ask: ['누가', '무엇을 하고 있어요', '어디에서'], sc: (a, v, p) => (p === 'truck' ? `city at ${a} o=truck p=on v=${v}` : p === 'tub' ? `bath at ${a} o=tub p=in v=${v}` : `${p} ${v} ${a}`) },
   cards: lines(`
-The sun is up. = hills sunrise
+The sun is coming up. = hills sunrise
 The pup is in the tub. = bath at dog o=tub p=in
-The duck can run. = pond walk e:duck q=1
+The duck is running. = pond walk e:duck q=1
 The bug is on the cup. = kitchen at e:lady-beetle o=cup p=on
-The cub can hug. = forest hug bear o=teddy-bear
+The cub is hugging a teddy bear. = forest hug bear o=teddy-bear
 The duck is on the bus. = city at e:duck o=bus p=on
-We jump in the sun. = sunny jump jay,jenny
-The truck is in the mud. = mud stuck e:delivery-truck`) },
+We are jumping in the sun. = sunny jump jay,jenny
+The truck is stuck in the mud. = mud stuck e:delivery-truck`) },
 { th: 'short e', sub: 'bed, hen, red', key: 'e',
   words: W(`
 bed|bed|I sleep in my bed.
 hen|chicken|A hen lays eggs.
 pen|pen|I draw with a pen.
 ten|keycap-10|I have ten fingers.
-net|goal-net|The ball is in the net.
+net|goal-net|This is a soccer net.
 web|spider-web|A spider makes a web.
 leg|leg|I can stand on one leg.
 red|red-square|The square is red.
 wet|umbrella-with-rain-drops|I get wet in the rain.
 jet|airplane|The jet is fast.
-egg|egg|An egg is in the nest.
+egg|egg|The egg is brown.
 gem|gem-stone|The gem is shiny.
-bell|bell|The bell rings.
-nest|nest-with-eggs|The bird has a nest.
-tent|tent|We sleep in a tent.
-sled|sled|I go down on a sled.`),
-  ladder: { steps: [{ o: ['hen', 'pig', 'frog'], t: '{0}' }, { o: ['a'], t: 'a {0}' }, { o: ['red', 'wet'], t: 'a {2} {0}' }, { o: ['is in bed', 'is in a tent', 'has ten eggs'], t: 'A {2} {0} {3}.' }], sc: (n, a, d, v) => `${v === 'is in a tent' ? 'forest' : 'room'} ${{ 'is in bed': 'inbed', 'is in a tent': 'at', 'has ten eggs': 'has' }[v] || 'stand'} ${pup(n)} ${MOD[d] || ''} ${v === 'is in a tent' ? 'o=tent p=in' : v === 'has ten eggs' ? 'o=egg n=10' : ''}` },
+bell|bell|The bell goes ding dong.
+nest|nest-with-eggs|There are eggs in the nest.
+tent|tent|I like to sleep in a tent.
+sled|sled|I go down the hill on a sled.`),
+  ladder: { steps: [{ o: ['hen', 'pig', 'frog'], t: '{0}' }, { o: ['the'], t: 'the {0}' }, { o: ['red', 'wet'], t: 'the {2} {0}' }, { o: ['is in bed', 'is in the tent', 'has ten eggs'], t: 'The {2} {0} {3}.' }], sc: (n, a, d, v) => `${v === 'is in the tent' ? 'forest' : 'room'} ${{ 'is in bed': 'inbed', 'is in the tent': 'at', 'has ten eggs': 'has' }[v] || 'stand'} ${pup(n)} ${MOD[d] || ''} ${v === 'is in the tent' ? 'o=tent p=in' : v === 'has ten eggs' ? 'o=egg n=10' : ''}` },
   play: { slots: [C('hen:The hen', 'pig:The pig', 'dog:The dog', 'frog:The frog'), C('6:has six', '7:has seven', '10:has ten'), C('egg:eggs.', 'pen:pens.', 'bell:bells.', 'gem-stone:gems.')], ask: ['누가', '몇 개', '무엇'], sc: (a, n, o) => `room has ${a} o=${o} n=${n}` },
   cards: lines(`
 The hen is in the nest. = forest at hen o=nest p=in
 The bell is red. = stage bell c=red
 The pig has ten eggs. = garden has pig o=egg n=10
 The dog is wet. = rain stand dog m=wet
-I get into bed. = night inbed jay
+I am in bed. = night inbed jay
 The frog is in the net. = pond at frog o=net p=in
-We sleep in a tent. = night at jay o=tent p=in v=sleep
-The bear gets on the sled. = snow sled bear`) },
+Jay is sleeping in the tent. = night at jay o=tent p=in v=sleep
+The bear is on the sled. = snow sled bear`) },
 { th: 'sh, ch, th, ck, ng', sub: 'ship, chick, ring', key: 'sh ch th ck ng',
   words: W(`
 ship|ship|The ship is on the sea.
-shop|convenience-store|I go to the shop.
-fish|tropical-fish|Fish can swim.
-shell|spiral-shell|I found a shell.
-dish|fork-and-knife-with-plate|I wash the dish.
+shop|convenience-store|The shop is open.
+fish|tropical-fish|The fish is blue.
+shell|spiral-shell|I found a shell on the beach.
+dish|fork-and-knife-with-plate|The dish is clean.
 brush|paintbrush|I paint with a brush.
-splash|sweat-droplets|Splash! I jump in.
+splash|sweat-droplets|Splash! The water is cold.
 chick|hatching-chick|The chick says cheep.
 chess|chess-pawn|We play chess.
 lunch|bento-box|It is time for lunch.
@@ -490,21 +490,21 @@ wing|wing|A bird has two wings.
 king|person-with-crown|The king has a crown.
 sing|musical-notes|I love to sing.`),
   ladder: { steps: [{ o: ['ship', 'fish', 'shell', 'ring'], t: '{0}' }, { o: ['a'], t: 'a {0}' }, { o: ['big', 'red', 'black'], t: 'a {2} {0}' }, { o: ['I wish I had'], t: 'I wish I had a {2} {0}.' }], sc: (n, a, d, w) => (w ? 'beach wish jay' : 'beach thing') + ` o=${{ ship: 'ship', fish: 'tropical-fish', shell: 'spiral-shell', ring: 'ring' }[n]} ${(MOD[d] || '').replace('c=', 'oc=')}` },
-  play: { slots: [C('king:The king', 'chick:The chick', 'fox:The fox', 'cat:The cat'), C('ship:is in the ship', 'tub:is in the bath', 'shop:is in the shop'), C('tropical-fish:with a fish.', 'ring:with a ring.', 'spiral-shell:with a shell.')], ask: ['누가', '어디에', '무엇을 가지고'], sc: (a, p, o) => `${{ ship: 'sea', tub: 'bath', shop: 'shop' }[p]} with ${a} o=${o} p=${p}` },
+  play: { slots: [C('king:The king', 'chick:The chick', 'fox:The fox', 'cat:The cat'), C('ship:is on the ship', 'tub:is in the bath', 'shop:is in the shop'), C('tropical-fish:with a fish.', 'ring:with a ring.', 'spiral-shell:with a shell.')], ask: ['누가', '어디에', '무엇을 가지고'], sc: (a, p, o) => `${{ ship: 'sea', tub: 'bath', shop: 'shop' }[p]} with ${a} o=${o} p=${p}` },
   cards: lines(`
 The king has a ring. = stage lift king o=ring
-The pig can sing. = stage sing pig
+The pig is singing. = stage sing pig
 The duck is in the bath. = bath at e:duck o=tub p=in
-The king is on the ship. = sea with king o=crown p=ship
-I brush my teeth. = bath brush jay
-The cat has fish for lunch. = kitchen eat cat o=tropical-fish
-The fish can splash. = pond splash e:tropical-fish
+The king is on the ship. = sea with king p=ship
+I am brushing my teeth. = bath brush jay
+The cat is eating fish for lunch. = kitchen eat cat o=tropical-fish
+The fish is splashing. = pond splash e:tropical-fish
 The chick is in the shell. = garden hatch`) },
 { th: 'magic e', sub: 'cake, bike, bone', key: 'a_e i_e o_e u_e',
   words: W(`
 cake|birthday-cake|The cake is for you.
-bike|bicycle|I ride my bike.
-bone|bone|The dog has a bone.
+bike|bicycle|I ride my bike every day.
+bone|bone|The bone is for the dog.
 nose|nose|I smell with my nose.
 kite|kite|The kite is up high.
 game|video-game|I like this game.
@@ -518,44 +518,44 @@ smile|smiling-face-with-smiling-eyes|You have a nice smile.
 plane|small-airplane|The plane flies high.
 slide|playground-slide|I go down the slide.
 globe|globe-showing-europe-africa|The globe is round.`),
-  ladder: { steps: [{ o: ['bike', 'kite', 'cake', 'game'], t: '{0}' }, { o: ['a'], t: 'a {0}' }, { t: (p) => `${VB[p[0]]} a ${p[0]}`, o: (p) => [VB[p[0]]] }, { o: ['I like to', 'We like to', 'Jay can'], t: (p) => `${p[3]} ${VB[p[0]]} a ${p[0]}.` }], sc: (n, a, v, s) => (v ? `${{ bike: 'park', kite: 'hills', cake: 'kitchen', game: 'room' }[n]} ${{ bike: 'ride', kite: 'kite', cake: 'bake', game: 'game' }[n]} ${s === 'We like to' ? 'jay,jenny' : 'jay'} ${n === 'bike' ? 'o=bicycle' : ''}` : `park thing o=${{ bike: 'bicycle', kite: 'kite', cake: 'birthday-cake', game: 'video-game' }[n]}`) },
-  play: { slots: [C('jay:Jay', 'monkey:The ape', 'mouse:The mouse', 'dino:Rex', 'pig:The pig'), C('ride:likes to ride a bike.', 'kite:likes to fly a kite.', 'eat:likes to eat a cake.', 'game:likes to play a game.', 'slide:likes to slide.')], ask: ['누가', '무엇을 좋아해요'], sc: (a, v) => `${{ ride: 'park', kite: 'hills', eat: 'party', game: 'room', slide: 'park' }[v]} ${v} ${a} ${v === 'ride' ? 'o=bicycle' : v === 'eat' ? 'o=shortcake' : ''}` },
+  ladder: { steps: [{ o: ['bike', 'kite', 'cake', 'game'], t: '{0}' }, { o: ['a'], t: 'a {0}' }, { t: (p) => `${VB[p[0]]} a ${p[0]}`, o: (p) => [VB[p[0]]] }, { o: ['I like to', 'We like to', 'Jay likes to'], t: (p) => `${p[3]} ${VB[p[0]]} a ${p[0]}.` }], sc: (n, a, v, s) => (v ? `${{ bike: 'park', kite: 'hills', cake: 'kitchen', game: 'room' }[n]} ${{ bike: 'ride', kite: 'kite', cake: 'bake', game: 'game' }[n]} ${s === 'We like to' ? 'jay,jenny' : 'jay'} ${n === 'bike' ? 'o=bicycle' : ''}` : `park thing o=${{ bike: 'bicycle', kite: 'kite', cake: 'birthday-cake', game: 'video-game' }[n]}`) },
+  play: { slots: [C('jay:Jay', 'monkey:The monkey', 'mouse:The mouse', 'dino:Rex', 'pig:The pig'), C('ride:likes to ride a bike.', 'kite:likes to fly a kite.', 'eat:likes to eat cake.', 'game:likes to play a game.', 'slide:likes to slide.')], ask: ['누가', '무엇을 좋아해요'], sc: (a, v) => `${{ ride: 'park', kite: 'hills', eat: 'party', game: 'room', slide: 'park' }[v]} ${v} ${a} ${v === 'ride' ? 'o=bicycle' : v === 'eat' ? 'o=shortcake' : ''}` },
   cards: lines(`
-I ride my bike home. = home ride jay o=bicycle
-The snake ate a cake. = party munch e:snake o=shortcake
-The whale can smile. = under laugh e:whale
+I am riding my bike home. = home ride jay o=bicycle
+The snake is eating cake. = party munch e:snake o=shortcake
+The whale is smiling. = under laugh e:whale
 The dog has a big bone. = meadow lift dog o=bone k=1.5
-Jay can fly a kite. = hills kite jay
-The ape is on the slide. = park slide monkey
+Jay is flying a kite. = hills kite jay
+The monkey is on the slide. = park slide monkey
 The plane is in the sky. = sky goto e:small-airplane
 Five mice like cheese. = room many mouse n=5 o=cheese-wedge`) },
 { th: 'ee, ea, ai, oa, oo', sub: 'tree, rain, boat, moon', key: 'ee ea ai oa oo',
   words: W(`
-bee|honeybee|The bee makes honey.
+bee|honeybee|Bees make honey.
 tree|deciduous-tree|The tree is green.
 sheep|ewe|The sheep says baa.
 leaf|maple-leaf|The leaf is red.
-seal|seal|The seal can swim.
+seal|seal|The seal lives by the sea.
 peach|peach|The peach is sweet.
 rain|cloud-with-rain|I like the rain.
-train|locomotive|The train is long.
+train|locomotive|I like to ride the train.
 snail|snail|The snail is slow.
 boat|sailboat|The boat is on the lake.
-goat|goat|The goat eats grass.
+goat|goat|Goats eat grass.
 soap|soap|I wash with soap.
 coat|coat|My coat is warm.
 moon|crescent-moon|The moon is bright.
 spoon|spoon|I eat with a spoon.
-moose|moose|The moose is tall.`),
+moose|moose|The moose is brown.`),
   ladder: { steps: [{ o: ['goat', 'sheep', 'seal'], t: '{0}' }, { o: ['a'], t: 'a {0}' }, { o: ['green', 'sleepy'], t: 'a {2} {0}' }, { o: ['in the rain', 'on the beach', 'on the moon'], t: 'I see a {2} {0} {3}.' }], sc: (n, a, d, p) => `${{ 'in the rain': 'rain', 'on the beach': 'beach', 'on the moon': 'moon' }[p] || 'meadow'} ${d === 'sleepy' ? 'doze' : 'stand'} e:${{ goat: 'goat', sheep: 'ewe', seal: 'seal' }[n]} ${d === 'green' ? 'c=green' : ''}` },
-  play: { slots: [C('e:goat:The goat', 'e:ewe:The sheep', 'e:seal:The seal', 'e:moose:The moose', 'jay:Jay').map((x) => x), C('doze:sleeps', 'munch:eats a peach', 'sing:sings'), C('boat:on the boat.', 'rain:in the rain.', 'tree:under the tree.', 'moon:on the moon.')], ask: ['누가', '무엇을 해요', '어디에서'], sc: (a, v, p) => `${{ boat: 'sea', rain: 'rain', tree: 'tree', moon: 'moon' }[p]} ${v === 'munch' && a === 'jay' ? 'eat' : v === 'doze' && a === 'jay' && p !== 'boat' ? 'sleep' : v} ${a} ${v === 'munch' ? 'o=peach' : ''} ${p === 'boat' ? 'b=1' : ''}` },
+  play: { slots: [C('e:goat:The goat', 'e:ewe:The sheep', 'e:seal:The seal', 'e:moose:The moose', 'jay:Jay').map((x) => x), C('doze:is sleeping', 'munch:is eating a peach', 'sing:is singing'), C('boat:on the boat.', 'rain:in the rain.', 'tree:under the tree.', 'moon:on the moon.')], ask: ['누가', '무엇을 하고 있어요', '어디에서'], sc: (a, v, p) => `${{ boat: 'sea', rain: 'rain', tree: 'tree', moon: 'moon' }[p]} ${v === 'munch' && a === 'jay' ? 'eat' : v === 'doze' && a === 'jay' && p !== 'boat' ? 'sleep' : v} ${a} ${v === 'munch' ? 'o=peach' : ''} ${p === 'boat' ? 'b=1' : ''}` },
   cards: lines(`
 I see the moon. = nightx look jay o=crescent-moon
-The goat eats a leaf. = meadow munch e:goat o=herb
-The sheep sleeps on the boat. = sea doze e:ewe b=1
-The train goes in the rain. = rain goto e:locomotive
-The bee is on the tree. = tree fly e:honeybee
-The seal likes the beach. = beach laugh e:seal
+The goat is eating leaves. = meadow munch e:goat o=herb
+The sheep is sleeping on the boat. = sea doze e:ewe b=1
+The train is going in the rain. = rain goto e:locomotive
+The bee is flying by the tree. = tree fly e:honeybee
+The seal is on the beach. = beach laugh e:seal
 The moose has a green coat. = snow wearcoat e:moose
 The snail is on the leaf. = garden onleaf e:snail`) },
 ];
@@ -573,7 +573,7 @@ for (const p of KO) {
   p.josa = p.josa.map((l) => { const [s, sc] = cut(l), b = []; const parts = s.split(/(\{[^}]+\})/).map((x) => { const m = /^\{(.+)\/(.+)\}$/.exec(x); if (!m) return x; b.push(m[1]); return { y: m[1], n: m[2] }; }); return { parts, sc, s: parts.map((x) => x.y || x).join('') }; });
 }
 for (const p of EN) {
-  p.cards = p.cards.map((l) => { const [s, sc] = cut(l); return { c: s.split(' '), sc, ok: [s] }; });
+  p.cards = p.cards.map((l) => { const [s, sc] = cut(l), ok = s.split(' / '); return { c: ok[0].split(' '), sc, ok }; });
 }
 /* 극장 문장 */
 const sentence = (P, p) => P.slots.map((s, i) => s.find((x) => x.v === p[i]).t).join(' ');
@@ -592,9 +592,11 @@ const G = {
   hard: '괜찮아요. 같이 읽어 봐요!', done: '다 했어요! 스티커를 받아요!', planet: '이 행성을 모두 탐험했어요! 다음 행성이 열렸어요!', all: '글자 우주를 모두 여행했어요! 정말 자랑스러워요!',
   stick: '스티커를 끌어서 마음에 드는 곳에 붙여 보세요!', book: '제이가 만든 문장이 모두 여기에 있어요!', bookNo: '아직 비어 있어요. 문장을 만들면 여기에 모여요!', rev: '조금 어려웠던 낱말을 다시 만나 봐요!', revNo: '어려운 낱말이 하나도 없어요!', lock: '앞의 별을 먼저 채우면 열려요!',
   j이: '앞 글자에 받침이 있으면, 이!', j가: '앞 글자에 받침이 없으면, 가!', j을: '앞 글자에 받침이 있으면, 을!', j를: '앞 글자에 받침이 없으면, 를!', j은: '앞 글자에 받침이 있으면, 은!', j는: '앞 글자에 받침이 없으면, 는!',
-  j으로: '앞 글자에 받침이 있으면, 으로!', j로: '앞 글자에 받침이 없으면, 로!', j과: '앞 글자에 받침이 있으면, 과!', j와: '앞 글자에 받침이 없으면, 와!', j에: '가는 곳이나 있는 곳에는, 에!', j에서: '무엇을 하는 곳에는, 에서!', j에게: '누구에게 주는지 말할 때는, 에게!',
+  j으로: '앞 글자에 받침이 있으면, 으로! 리을 받침만 빼고요!', j로: '앞 글자에 받침이 없으면, 로!', j과: '앞 글자에 받침이 있으면, 과!', j와: '앞 글자에 받침이 없으면, 와!', j에: '가는 곳이나 있는 곳에는, 에!', j에서: '무엇을 하는 곳에는, 에서!', j에게: '누구에게 주는지 말할 때는, 에게!',
 };
 const GE = { e1: 'Great job!', e2: 'Well done!', e3: 'You did it!', e4: 'Super reading!', e5: 'Wow, amazing!' };
 
-window.DB = { PL, KO, EN, NAME, G, GE, bat, sentence, lad, combos: (P) => P.slots.reduce((a, s) => a.flatMap((x) => s.map((o) => x.concat(o.v))), [[]]) };
+/* 지금 쓰는 문장 모두: 문장책에 남은 옛 문장을 고칠 때 본다 */
+const sents = () => { const o = { ko: new Map(), en: new Map() }, put = (l, t, sc) => { if (!o[l].has(t)) o[l].set(t, sc.replace(/\s+/g, ' ').trim()); }; for (const [X, l] of [[KO, 'ko'], [EN, 'en']]) for (const p of X) { const e = l === 'ko' ? '.' : ''; p.cards.forEach((c) => c.ok.forEach((t) => put(l, t + e, c.sc))); (p.josa || []).forEach((j) => put(l, j.s + '.', j.sc)); DB.combos(p.play).forEach((c) => put(l, sentence(p.play, c) + e, p.play.sc(...c))); if (p.ladder) { const D = p.ladder, go = (q) => { if (q.length === D.steps.length) return put(l, lad.text(D, q), D.sc(...q)); for (const x of lad.opts(D, q)) go(q.concat(x)); }; go([]); } } return o; };
+window.DB = { sents, PL, KO, EN, NAME, G, GE, bat, sentence, lad, combos: (P) => P.slots.reduce((a, s) => a.flatMap((x) => s.map((o) => x.concat(o.v))), [[]]) };
 })();

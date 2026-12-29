@@ -13,6 +13,8 @@ const NEED = { w: 16, p: 6, c: 8, j: 8, l: 4, h: 4, m: 4 };
 /* ---------- 저장 ---------- */
 const KEY = 'geulja-uju-1', DEF = { w: {}, p: {}, c: {}, j: {}, l: {}, h: {}, m: {}, gift: [], mseen: [], got: [], put: [], book: [], opt: { hold: false, all: false, music: true, say: true }, log: {}, last: 'en', seen: {} };
 let S; try { S = Object.assign(JSON.parse(JSON.stringify(DEF)), JSON.parse(localStorage.getItem(KEY)) || {}); S.opt = Object.assign({}, DEF.opt, S.opt); } catch (_) { S = JSON.parse(JSON.stringify(DEF)); }
+/* 고친 문장에 맞춘다: 바뀐 낱말의 기록을 옮기고, 문장책의 옛 문장은 같은 그림의 새 문장으로 바꾼다 */
+if (S.ver !== 2) { for (const [a, b] of [['en:lip', 'en:lips'], ['en:sock', 'en:socks']]) if (S.w[a]) { if (!S.w[b]) S.w[b] = S.w[a]; delete S.w[a]; } const now = DB.sents(), by = { ko: new Map(), en: new Map() }; for (const l of ['ko', 'en']) for (const [t, sc] of now[l]) if (!by[l].has(sc)) by[l].set(sc, t); const had = new Set(); S.book = S.book.map((b) => { const m = now[b.l] || new Map(), t = m.has(b.s) ? b.s : by[b.l] && by[b.l].get(String(b.sc).replace(/\s+/g, ' ').trim()); return t && { l: b.l, s: t, sc: m.get(t) }; }).filter((b) => b && !had.has(b.s) && had.add(b.s)); S.ver = 2; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
 const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const log = (k) => { const d = S.log[day()] || (S.log[day()] = { w: 0, s: 0 }); d[k]++; const K = Object.keys(S.log).sort(); while (K.length > 60) delete S.log[K.shift()]; save(); };
@@ -46,15 +48,21 @@ const app = $('#app'); let scene = null, sid = 0, leave = null, here = null;
 const stop = () => { sid++; if (scene) { scene.stop(); scene = null; } quiet(); $$('.pop').forEach((x) => x.remove()); };
 const screen = (cls, html) => { stop(); app.className = cls; app.innerHTML = html; app.scrollTop = 0; $$('[data-go]').forEach((b) => { b.onclick = () => { sfx('pop'); GO[b.dataset.go](); }; }); return sid; };
 const music = (on) => { try { SND.ambient('music', !!(on && S.opt.music), 0.16); } catch (_) {} };
-const fit = (e, mx, mn) => { if (!e) return; let s = mx; e.style.fontSize = s + 'px'; const p = e.parentElement; for (let i = 0; i < 40 && s > mn && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2); i++) { s *= 0.94; e.style.fontSize = s + 'px'; } };
-const bigF = () => (innerWidth > innerHeight ? Math.min(innerWidth * 0.17, innerHeight * (innerHeight < 480 ? 0.19 : 0.26), 230) : Math.min(innerWidth * 0.3, innerHeight * 0.24, 230));
+/* 낱말 크기: 글자의 실제 폭만 재서 정한다. scrollHeight 는 글꼴의 위아래 여백까지 세어 글자를 끝없이 줄이므로 쓰지 않는다 */
+const fit = (e, mx, mn) => { if (!e) return; e.style.fontSize = mx + 'px'; const r = document.createRange(); r.selectNodeContents(e); const w = r.getBoundingClientRect().width, W = e.parentElement.clientWidth * 0.96; e.style.fontSize = (w > W ? Math.max(mn, mx * W / w) : mx).toFixed(1) + 'px'; };
+const bigF = () => (innerWidth > innerHeight ? Math.min(innerWidth * 0.17, innerHeight * (innerHeight < 480 ? 0.32 : 0.26), 230) : Math.min(innerWidth * 0.3, innerHeight * 0.24, 230));
 /* 아이가 하는 화면의 틀 */
 const study = (l, title, n, back) => { const id = screen('study ' + l, `<header><button class="ib" id="bk" aria-label="뒤로">${IC.back}</button><div class="stars" role="img" aria-label="${title}">${Array.from({ length: n }, () => STAR(0)).join('')}</div><button class="ib" id="rp" aria-label="다시 듣기">${IC.ear}</button></header><div class="win"><div id="sc"></div><div id="cur" hidden><i></i><i></i></div></div><section class="work"><div class="tip"><span class="av">${JEN}</span><p id="tip" aria-live="polite"></p></div><div id="body"></div><div id="bar"></div></section>`); $('#bk').onclick = () => { sfx('pop'); back(); }; music(false); return id; };
 const stars = (k) => { const L = $$('.stars .st'); L.forEach((s, i) => { const on = i < k; if (on && !s.classList.contains('on')) { s.classList.add('on', 'new'); } }); if (k) sfx('star'); };
 let lastSay = []; const tell = (t, keep, voice) => { const p = $('#tip'); if (p) p.textContent = t; if (!keep) lastSay = [voice || t]; return say(voice || t); };
 /* 카드가 많거나 화면이 작으면 넘치지 않을 만큼만 글자를 줄인다 */
-const fitB = () => { const b = $('#body'); if (!b || !b.children.length) return; b.style.setProperty('--k', 1); const over = () => { const R = b.getBoundingClientRect(); let lo = 1e9, hi = -1e9; for (const e of b.children) { const r = e.getBoundingClientRect(); if (r.height) { lo = Math.min(lo, r.top); hi = Math.max(hi, r.bottom); } } return lo < R.top - 1 || hi > R.bottom + 1; }; for (let k = 0.95; k > 0.5 && over(); k -= 0.05) b.style.setProperty('--k', k.toFixed(2)); const w = $('#wt'); if (w && over()) for (let i = 0; i < 14 && over(); i++) w.style.fontSize = parseFloat(w.style.fontSize) * 0.93 + 'px'; };
-new MutationObserver(fitB).observe(app, { childList: true, subtree: true });
+/* 문제 칸을 채우는 가장 큰 글자를 찾는다: --k 를 1.4배부터 줄여 가며 넘치지 않는 첫 크기를 쓴다 */
+const fitB = () => { const b = $('#body'); if (!b || !b.children.length) return; const w = $('#wt'), over = () => { const R = b.getBoundingClientRect(); let lo = 1e9, hi = -1e9; for (const e of b.children) { const r = e.getBoundingClientRect(); if (r.height) { lo = Math.min(lo, r.top); hi = Math.max(hi, r.bottom); } if (r.right > R.right + 1 || r.left < R.left - 1) return true; } if (lo < R.top - 1 || hi > R.bottom + 1) return true; for (const e of b.querySelectorAll('.wd2,.slot,.card,.car,.rg,.letter')) { const r = e.getBoundingClientRect(); if (r.right > R.right + 1 || r.left < R.left - 1 || e.scrollWidth > e.clientWidth + 1 && e.clientWidth) return true; } return false; };
+  let k = w ? 1 : 1.4; b.style.setProperty('--k', k); while (k > 0.5 && over()) { k -= 0.05; b.style.setProperty('--k', k.toFixed(2)); } if (w && over()) for (let i = 0; i < 14 && over(); i++) w.style.fontSize = parseFloat(w.style.fontSize) * 0.93 + 'px'; };
+const refit = () => { const w = $('#wt'); if (w) fit(w, bigF(), 40); fitB(); };
+/* 글꼴이 늦게 오면 폭이 달라지므로 다시 맞춘다 */
+if (document.fonts) { ['400 20px Jua', '400 20px GeuljaSans', '400 20px GeuljaRead'].forEach((f) => document.fonts.load(f, '가a').then(refit, () => {})); }
+new MutationObserver((L) => { if (L.some((m) => !(m.target instanceof SVGElement))) fitB(); }).observe(app, { childList: true, subtree: true });
 const setReplay = (...L) => { lastSay = L; const r = $('#rp'); if (r) r.onclick = () => { sfx('tick'); say(...lastSay); }; };
 /* 그림을 톡톡 치면 반짝이가 나온다 */
 app.addEventListener('click', (e) => { const w = e.target.closest('.win'); if (!w || e.target.closest('button') || !$('#sc > svg', w)) return; const r = w.getBoundingClientRect(), d = document.createElement('div'); d.className = 'bst tapb'; d.style.left = e.clientX - r.left + 'px'; d.style.top = e.clientY - r.top + 'px'; d.innerHTML = [0, 1, 2, 3, 4, 5, 6].map((i) => `<i style="--a:${i * 51}deg;--c:${['#ffd24a', '#ff7a63', '#2fbfae', '#8fb4ff'][i % 4]}"></i>`).join(''); w.append(d); sfx(one(['pick', 'spark', 'bubble', 'tick'])); setTimeout(() => d.remove(), 900); });
@@ -175,7 +183,7 @@ const grownPage = () => { const T = Object.values(S.log), td = S.log[day()] || {
 <section class="lic"><h2>사용한 자료</h2><p>그림 일부: Fluent Emoji (Microsoft, MIT) · 글꼴: 주아, 나눔고딕, Andika (OFL) · 목소리: Supertonic 3로 만든 AI 음성. 자세한 내용은 LICENSES.md에 있습니다.</p></section></div>`);
   music(false); for (const k of ['all', 'hold', 'say', 'music']) $('#o_' + k).onchange = (e) => { S.opt[k] = e.target.checked; save(); sfx('tick'); }; $$('.chips button').forEach((b) => { b.onclick = () => say(b.dataset.w); }); $$('.lvs button').forEach((b) => { b.onclick = () => { S.mlv = +b.dataset.v; save(); sfx('tick'); $$('.lvs button').forEach((x) => x.classList.toggle('on', x === b)); }; }); let n = 0; $('#rs').onclick = () => { if (!n++) { $('#rs').textContent = '정말 지우려면 한 번 더 누르세요'; $('#rsT').textContent = '지우면 되돌릴 수 없습니다.'; return; } S = JSON.parse(JSON.stringify(DEF)); save(); GO.home(); }; };
 window.APP = { K, FN, SEQ, GO, grownPage, play, mapPage, planetPage, get S() { return S; }, set S(v) { S = v; save(); }, graph, next, done, popen, sopen, hardWords, reward, NEED, ORDER };
-addEventListener('resize', () => { const w = $('#wt'); if (w) fit(w, bigF(), 40); fitB(); });
+addEventListener('resize', refit); if (window.visualViewport) visualViewport.addEventListener('resize', refit);
 GO.title();
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
