@@ -1,0 +1,6 @@
+# 내 컴퓨터에서만 쓰는 파일은 올리지 않는다
+*.bat
+deploy_hook.txt
+Thumbs.db
+desktop.ini
+.DS_Store
