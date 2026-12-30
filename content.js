@@ -565,6 +565,8 @@ const VB = { bike: 'ride', kite: 'fly', cake: 'make', game: 'play' };
 /* 'e:goat:The goat' 처럼 그림 이름에 : 이 들어간 카드 */
 EN[7].play.slots[0] = [['e:goat', 'The goat'], ['e:ewe', 'The sheep'], ['e:seal', 'The seal'], ['e:moose', 'The moose'], ['jay', 'Jay']].map(([v, t]) => ({ v, t }));
 
+/* ---------- 두 번째 단계를 뒤에 붙인다 ---------- */
+const X2 = window.DB2({ W, S, C, lines, NAME, bat }); PL.push(...X2.PL);
 /* ---------- 쓰는 모양으로 풀기 ---------- */
 const cut = (l) => { const i = l.lastIndexOf(' = '); return [l.slice(0, i), l.slice(i + 3)]; };
 const perm = (a) => (a.length < 2 ? [a] : a.flatMap((x, i) => perm(a.filter((_, j) => j !== i)).map((r) => [x].concat(r))));
@@ -575,6 +577,15 @@ for (const p of KO) {
 for (const p of EN) {
   p.cards = p.cards.map((l) => { const [s, sc] = cut(l), ok = s.split(' / '); return { c: ok[0].split(' '), sc, ok }; });
 }
+/* 두 번째 단계 카드: _ 는 카드 안의 띄어쓰기 */
+const sp = (t) => t.replace(/_/g, ' '), josa2 = (l) => { const [s, sc] = cut(l); const parts = s.split(/(\{[^}]+\})/).filter((x) => x).map((x) => { const m = /^\{([^:/]+)(?::(\w+))?\/(.+)\}$/.exec(x); return m ? { y: m[1], n: m[3], h: m[1] + (m[2] || '') } : x; }); return { parts, sc, s: parts.map((x) => x.y || x).join('') }; };
+for (const p of X2.KO) {
+  p.cards = p.cards.map((l) => { let [s, sc] = cut(l); const free = s[0] === '*'; if (free) s = s.slice(1); const [m, ...alt] = s.split(' / '), c = m.split('|').map(sp), last = c[c.length - 1]; return { c, sc, ok: free ? perm(c.slice(0, -1)).map((o) => o.concat(last).join(' ')) : [c.join(' '), ...alt] }; });
+  p.josa = p.josa.map(josa2); KO.push(p);
+}
+for (const p of X2.EN) { p.cards = p.cards.map((l) => { const [s, sc] = cut(l), [m, ...alt] = s.split(' / '), c = m.split(' ').map(sp); return { c, sc, ok: [c.join(' '), ...alt] }; }); EN.push(p); }
+/* 한글 문장 끝의 마침표: 물음표나 느낌표로 끝나면 붙이지 않는다 */
+const dot = (s) => (/[.?!]$/.test(s) ? s : s + '.');
 /* 극장 문장 */
 const sentence = (P, p) => P.slots.map((s, i) => s.find((x) => x.v === p[i]).t).join(' ');
 /* 사다리: p 는 지금까지 고른 카드 */
@@ -597,6 +608,7 @@ const G = {
 const GE = { e1: 'Great job!', e2: 'Well done!', e3: 'You did it!', e4: 'Super reading!', e5: 'Wow, amazing!' };
 
 /* 지금 쓰는 문장 모두: 문장책에 남은 옛 문장을 고칠 때 본다 */
-const sents = () => { const o = { ko: new Map(), en: new Map() }, put = (l, t, sc) => { if (!o[l].has(t)) o[l].set(t, sc.replace(/\s+/g, ' ').trim()); }; for (const [X, l] of [[KO, 'ko'], [EN, 'en']]) for (const p of X) { const e = l === 'ko' ? '.' : ''; p.cards.forEach((c) => c.ok.forEach((t) => put(l, t + e, c.sc))); (p.josa || []).forEach((j) => put(l, j.s + '.', j.sc)); DB.combos(p.play).forEach((c) => put(l, sentence(p.play, c) + e, p.play.sc(...c))); if (p.ladder) { const D = p.ladder, go = (q) => { if (q.length === D.steps.length) return put(l, lad.text(D, q), D.sc(...q)); for (const x of lad.opts(D, q)) go(q.concat(x)); }; go([]); } } return o; };
-window.DB = { sents, PL, KO, EN, NAME, G, GE, bat, sentence, lad, combos: (P) => P.slots.reduce((a, s) => a.flatMap((x) => s.map((o) => x.concat(o.v))), [[]]) };
+const sents = () => { const o = { ko: new Map(), en: new Map() }, put = (l, t, sc) => { if (!o[l].has(t)) o[l].set(t, sc.replace(/\s+/g, ' ').trim()); }; for (const [X, l] of [[KO, 'ko'], [EN, 'en']]) for (const p of X) { const e = l === 'ko' ? dot : (t) => t; p.cards.forEach((c) => c.ok.forEach((t) => put(l, e(t), c.sc))); (p.josa || []).forEach((j) => put(l, dot(j.s), j.sc)); DB.combos(p.play).forEach((c) => put(l, e(sentence(p.play, c)), p.play.sc(...c))); if (p.ladder) { const D = p.ladder, go = (q) => { if (q.length === D.steps.length) return put(l, lad.text(D, q), D.sc(...q)); for (const x of lad.opts(D, q)) go(q.concat(x)); }; go([]); } } return o; };
+Object.assign(G, X2.G); G.koMap = '한글 우주예요. 반짝이는 곳을 눌러요!'; G.enMap = '영어 우주예요. 반짝이는 곳을 눌러요!';
+window.DB = { dot, SPL: X2.SPL, sents, PL, KO, EN, NAME, G, GE, bat, sentence, lad, combos: (P) => P.slots.reduce((a, s) => a.flatMap((x) => s.map((o) => x.concat(o.v))), [[]]) };
 })();
